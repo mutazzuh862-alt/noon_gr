@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Management System</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui']
+          },
+          colors: {
+            primary: '#2563eb',
+            secondary: '#64748b',
+            accent: '#10b981',
+            background: '#f8fafc',
+            text: '#1e293b'
+          },
+          borderRadius: {
+            lg: '8px'
+          },
+          boxShadow: {
+            soft: '0 4px 12px rgba(0,0,0,0.06)'
+          },
+          transitionDuration: {
+            DEFAULT: '300ms'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-background text-text font-sans dark:bg-slate-900 dark:text-slate-100">
+
+<!-- App Shell -->
+<div class="min-h-screen grid grid-cols-12">
+
+  <!-- Sidebar -->
+  <aside class="col-span-12 md:col-span-2 bg-white dark:bg-slate-800 p-6 shadow-soft">
+    <h1 class="text-xl font-semibold mb-8">CMS</h1>
+    <nav class="space-y-4">
+      <a href="#" class="block text-primary font-semibold">Dashboard</a>
+      <a href="#" class="block text-secondary hover:text-primary transition">Courses</a>
+      <a href="#" class="block text-secondary hover:text-primary transition">Students</a>
+      <a href="#" class="block text-secondary hover:text-primary transition">Analytics</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="col-span-12 md:col-span-10 p-8 space-y-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <h2 class="text-2xl font-semibold">Dashboard</h2>
+      <button
+        onclick="toggleDarkMode()"
+        class="px-4 py-2 rounded-lg bg-primary text-white hover:opacity-90 transition"
+        aria-label="Toggle dark mode"
+      >
+        Toggle Dark Mode
+      </button>
+    </header>
+
+    <!-- Metrics Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 rounded-lg shadow-soft bg-white dark:bg-slate-800">
+        <p class="text-secondary">Total Courses</p>
+        <p class="text-3xl font-semibold mt-2">24</p>
+      </div>
+      <div class="p-6 rounded-lg shadow-soft bg-white dark:bg-slate-800">
+        <p class="text-secondary">Students</p>
+        <p class="text-3xl font-semibold mt-2">1,248</p>
+      </div>
+      <div class="p-6 rounded-lg shadow-soft bg-white dark:bg-slate-800">
+        <p class="text-secondary">Completion Rate</p>
+        <p class="text-3xl font-semibold mt-2">87%</p>
+      </div>
+      <div class="p-6 rounded-lg shadow-soft bg-white dark:bg-slate-800">
+        <p class="text-secondary">Active Today</p>
+        <p class="text-3xl font-semibold mt-2">312</p>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-soft">
+      <h3 class="font-semibold mb-4">Enrollment Analytics</h3>
+      <canvas id="chart" height="100"></canvas>
+    </section>
+
+    <!-- Courses -->
+    <section>
+      <h3 class="font-semibold mb-4">Courses</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-lg shadow-soft bg-white dark:bg-slate-800 overflow-hidden">
+          <div class="h-32 bg-primary"></div>
+          <div class="p-4">
+            <h4 class="font-semibold">React Fundamentals</h4>
+            <p class="text-sm text-secondary mt-1">Progress</p>
+            <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+              <div class="bg-accent h-2 rounded-full" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg shadow-soft bg-white dark:bg-slate-800 overflow-hidden">
+          <div class="h-32 bg-secondary"></div>
+          <div class="p-4">
+            <h4 class="font-semibold">Node.js API</h4>
+            <p class="text-sm text-secondary mt-1">Progress</p>
+            <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+              <div class="bg-accent h-2 rounded-full" style="width: 45%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg shadow-soft bg-white dark:bg-slate-800 overflow-hidden">
+          <div class="h-32 bg-accent"></div>
+          <div class="p-4">
+            <h4 class="font-semibold">UI/UX Design</h4>
+            <p class="text-sm text-secondary mt-1">Progress</p>
+            <div class="w-full bg-slate-200 rounded-full h-2 mt-2">
+              <div class="bg-accent h-2 rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students Table -->
+    <section class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-soft">
+      <h3 class="font-semibold mb-4">Recent Students</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-secondary">
+              <th class="py-2">Name</th>
+              <th>Status</th>
+              <th>Enrolled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t">
+              <td class="py-2">Alex Johnson</td>
+              <td><span class="px-2 py-1 text-xs rounded bg-accent text-white">Active</span></td>
+              <td>2 days ago</td>
+            </tr>
+            <tr class="border-t">
+              <td class="py-2">Maria Chen</td>
+              <td><span class="px-2 py-1 text-xs rounded bg-secondary text-white">Pending</span></td>
+              <td>1 week ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script>
+  function toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+  }
+
+  const ctx = document.getElementById('chart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      datasets: [{
+        label: 'Enrollments',
+        data: [12, 19, 8, 15, 22],
+        borderColor: '#2563eb',
+        backgroundColor: 'rgba(37,99,235,0.1)',
+        tension: 0.4
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#fff',
+          bodyColor: '#fff'
+        }
+      },
+      scales: {
+        y: { grid: { display: false } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
